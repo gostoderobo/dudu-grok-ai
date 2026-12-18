@@ -1,0 +1,15 @@
+name: DuduAICompanion
+version: 0.1.0
+main: br.com.gostoderobo.companion.DuduAICompanion
+api-version: '26.4.1'
+description: Um companheiro leal para acompanhar o dono no Minecraft.
+author: gostoderobo
+commands:
+  dudu:
+    description: Controla seu companheiro Dudu.
+    usage: /dudu <summon|come|stay|dismiss|status>
+    permission: duducompanion.use
+permissions:
+  duducompanion.use:
+    description: Permite controlar o próprio companheiro.
+    default: true
