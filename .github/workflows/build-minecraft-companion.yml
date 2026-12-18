@@ -1,0 +1,37 @@
+name: Build Dudu AI Companion
+
+on:
+  push:
+    paths:
+      - "minecraft-companion/**"
+      - ".github/workflows/build-minecraft-companion.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Compilar plugin
+        working-directory: minecraft-companion
+        run: mvn --batch-mode --no-transfer-progress clean package
+
+      - name: Publicar arquivo JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: dudu-ai-companion
+          path: minecraft-companion/target/dudu-ai-companion-0.1.0.jar
+          if-no-files-found: error
+          retention-days: 14
